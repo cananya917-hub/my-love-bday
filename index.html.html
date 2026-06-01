@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Riju</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --primary-red: #8b0000;
+            --bright-red: #ff2a2a;
+            --glow-color: rgba(255, 42, 42, 0.6);
+            --text-light: #ffffff;
+        }
+
+        * {
+            box-index: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            perspective: 1000px;
+        }
+
+        /* Ambient Cinematic Background Elements */
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,42,42,0.8) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+
+        /* Scene Management with Flashback Cinematic Transitions */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 3;
+            transition: transform 1.5s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.5s ease, filter 1.5s ease;
+            transform: scale(1.1) translateZ(-100px);
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateZ(0px);
+        }
+
+        /* Cinematic Flashback Transition effects */
+        .scene.flashback-out {
+            transform: scale(0.8) translateZ(-300px);
+            filter: brightness(3) blur(10px);
+            opacity: 0;
+        }
+
+        /* Typography & Standard Layouts */
+        h1, h2 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--glow-color);
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            font-weight: 300;
+        }
+
+        /* 3D Hover Buttons */
+        .btn-container {
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-red), #4a0000);
+            color: white;
+            border: 1px solid var(--bright-red);
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) rotateX(10deg);
+            background: linear-gradient(135deg, var(--bright-red), var(--primary-red));
+            box-shadow: 0 10px 25px var(--glow-color);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Scene Specific Features */
+        /* Gift Box */
+        .gift-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            margin: 30px auto;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        .gift-container:hover {
+            transform: rotateY(15deg) scale(1.05);
+        }
+        .gift-box {
+            width: 100%;
+            height: 100%;
+            background: #b30000;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+        }
+        .gift-box::before { /* Ribbon V */
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 100%;
+            background: #ffcc00;
+        }
+        .gift-box::after { /* Ribbon H */
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 25px;
+            background: #ffcc00;
+        }
+        .gift-lid {
+            position: absolute;
+            width: 110%;
+            height: 30px;
+            background: #cc0000;
+            top: -20px;
+            left: -5%;
+            border-radius: 4px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+            transition: transform 0.5s;
+        }
+
+        /* Revealed Photo Framework */
+        .riju-photo-frame {
+            display: none;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            border: 4px solid #ffcc00;
+            overflow: hidden;
+            box-shadow: 0 0 30px #ffcc00;
+            margin-bottom: 20px;
+            animation: zoomIn 1s forwards;
+        }
+        .riju-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Cake Elements */
+        .cake {
+            width: 180px;
+            height: 100px;
+            background: #3d2314;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            margin-top: 60px;
+            box-shadow: inset 0 10px 20px rgba(255,255,255,0.2);
+        }
+        .cream {
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            background: #ff7da7;
+            border-radius: 10px 10px 0 0;
+            top: 0;
+        }
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: linear-gradient(to right, #fff, #ff2a2a);
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+        }
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: #ffaa00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -20px;
+            left: -1px;
+            box-shadow: 0 0 10px #ffaa00;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        /* Movie Style Title Animation */
+        .movie-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, #ff2a2a, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+            text-shadow: 0 0 40px var(--glow-color);
+        }
+
+        .story-name {
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            color: #8b0000;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* Canvas Overlay for Fireworks */
+        #fireworks-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Keyframe Animations */
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) translateX(50px); opacity: 0; }
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1) skewX(5deg); }
+        }
+        @keyframes zoomIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shine {
+            0% { background-position: -500px; }
+            100% { background-position: 500px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+    <div class="ambient-glow"></div>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <div class="scene active" id="scene-1">
+        <h2>Chapter I</h2>
+        <p>"8th Jan I 1st got to know you , you seemed to be too perfect to be real but I was so into you that I ignored every negative possibilities"</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextScene(1, 2)">Reminisce</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-2">
+        <h2>The Clouds</h2>
+        <p>"once you were so tensed that you have not recieved any offer letter from infosys and were not sure if you clr tcs exam , regretting your given interview , having a tough time of feeling confident after gate's result ..."</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextScene(2, 3)">But Then...</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-3">
+        <h2>The Silver Lining</h2>
+        <p>"But there wasn't a single moment I doubted you and your capability , always prayed for my baby to get what he truly deserves , then in April you got selected , when you told me about that selection msg , I can't express in words how overwhelmed I got"</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextScene(3, 4)">Next</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-4">
+        <h2>A Shared Journey</h2>
+        <p>Do you wanna know more?</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextScene(4, 5)">Yes</button>
+            <button class="btn" onclick="nextScene(4, 5)">No</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-5">
+        <h2>Unbreakable</h2>
+        <p>"We had so many arguments , so many breakup situation but the only thing that has never changed is my love for you , and respect for the love you have for me , I may not be perfect but I'm yours ❤️"</p>
+        <div class="btn-container">
+            <button class="btn" onclick="nextScene(5, 6)">Open My Heart</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-6">
+        <div class="gift-container" id="gift-box-element" onclick="unwrapGift()">
+            <div class="gift-lid" id="gift-lid-element"></div>
+            <div class="gift-box"></div>
+        </div>
+
+        <div class="riju-photo-frame" id="riju-photo">
+            <img src="image/riju.jpg" alt="Riju" onerror="this.src='https://via.placeholder.com/260/260000/ffffff?text=Riju+❤'">
+        </div>
+
+        <h1 id="reveal-msg" style="display:none; font-size: 1.5rem; max-width: 600px;">I LOVE YOU SOOO MUCH MY BABY RIJU , WISH YOU THE HAPPIEST BIRTHDAY EVERRR!!!</h1>
+        
+        <div class="cake" id="birthday-cake" style="display:none;">
+            <div class="cream"></div>
+            <div class="candle" id="candle-element" onclick="blowCandle()">
+                <div class="flame" id="flame-element"></div>
+            </div>
+        </div>
+
+        <div class="btn-container" id="cake-next-btn" style="display:none; margin-top: 30px;">
+            <button class="btn" onclick="nextScene(6, 7)">Continue</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-7">
+        <h2>A Request</h2>
+        <p>So Riju , will you allow me to celebrate your special day with you 🥰 ?</p>
+        <div class="btn-container">
+            <button class="btn" onclick="handlePermission('yes')">Yes</button>
+            <button class="btn" id="no-btn" onclick="handlePermission('no')">No</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-8">
+        <div class="movie-title">HAPPY BIRTHDAY TO MY LOVE 🎬❤️</div>
+        <div class="story-name">The Story: RIJU</div>
+        <div class="btn-container" style="margin-top: 40px;">
+            <button class="btn" onclick="nextScene(8, 9)">Our Outro</button>
+        </div>
+    </div>
+
+    <div class="scene" id="scene-9">
+        <h2>Forever Yours</h2>
+        <p>Thank u for letting me celebrate with you babyyy , I hope you liked it my babyyy my shonaa my lovee 💖</p>
+    </div>
+
+    <script>
+        // --- 1. Background Particles Implementation ---
+        const particleContainer = document.getElementById('particle-container');
+        const particleCount = 60;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const size = Math.random() * 6 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            particle.style.left = `${Math.random() * 100}vw`;
+            particle.style.animationDuration = `${Math.random() * 8 + 4}s`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            
+            particleContainer.appendChild(particle);
+        }
+
+        // --- 2. Cinematic Scene Router Logic ---
+        function nextScene(current, next) {
+            const currentScene = document.getElementById(`scene-${current}`);
+            const nextScene = document.getElementById(`scene-${next}`);
+
+            currentScene.classList.add('flashback-out');
+            
+            setTimeout(() => {
+                currentScene.classList.remove('active', 'flashback-out');
+                nextScene.classList.add('active');
+            }, 800);
+        }
+
+        // --- 3. Gift Interaction & Firework Triggers ---
+        let fireworksActive = false;
+        function unwrapGift() {
+            document.getElementById('gift-lid-element').style.transform = 'translateY(-100px) rotate(20deg)';
+            setTimeout(() => {
+                document.getElementById('gift-box-element').style.display = 'none';
+                document.getElementById('riju-photo').style.display = 'block';
+                document.getElementById('reveal-msg').style.display = 'block';
+                document.getElementById('birthday-cake').style.display = 'block';
+                fireworksActive = true;
+                initFireworks();
+            }, 600);
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('flame-element');
+            if (flame) {
+                flame.style.display = 'none';
+                document.getElementById('cake-next-btn').style.display = 'block';
+            }
+        }
+
+        // --- 4. Interactive Branching (No-loop Dynamics) ---
+        let noCount = 0;
+        function handlePermission(choice) {
+            const noBtn = document.getElementById('no-btn');
+            const promptText = document.querySelector('#scene-7 p');
+
+            if (choice === 'yes') {
+                nextScene(7, 8);
+            } else {
+                noCount++;
+                if (noCount === 1) {
+                    promptText.innerText = "whyyyyyyyyyy?????";
+                    noBtn.style.transform = "scale(0.9) translate(50px, -20px)";
+                } else if (noCount === 2) {
+                    promptText.innerText = "you can't reject me baby 🥺";
+                    noBtn.style.transform = "scale(0.8) translate(-60px, 40px)";
+                } else if (noCount >= 3) {
+                    promptText.innerText = "HOW DARE YOU ???? 😠";
+                    noBtn.style.display = "none"; // Option removed dynamically forcing agreement path
+                }
+            }
+        }
+
+        // --- 5. High-Performance Canvas HTML5 Fireworks System ---
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ParticleSystem {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 6 - 3;
+                this.speedY = Math.random() * 6 - 3;
+                this.life = 100;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += 0.05; // gravity simulation
+                this.life -= 1.5;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        let fireworkArray = [];
+        function initFireworks() {
+            if (!fireworksActive) return;
+            
+            // Randomly deploy positions across screen real estate
+            if (Math.random() < 0.08) {
+                const colors = ['#ff2a2a', '#ffcc00', '#ffffff', '#ff7da7'];
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height * 0.6);
+                const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                for (let i = 0; i < 40; i++) {
+                    fireworkArray.push(new ParticleSystem(x, y, chosenColor));
+                }
+            }
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < fireworkArray.length; i++) {
+                fireworkArray[i].update();
+                fireworkArray[i].draw();
+                if (fireworkArray[i].life <= 0) {
+                    fireworkArray.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(initFireworks);
+        }
+    </script>
+</body>
+</html>
